@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "profiles": {
+      "title": "User Profiles",
+      "description": "Stores user profile information including roles.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "format": "uuid", "description": "References auth.users.id" },
+        "email": { "type": "string", "format": "email" },
+        "full_name": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "avatar_url": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "role"]
+    },
+    "tickets": {
+      "title": "Tickets",
+      "description": "Stores complaint tickets raised by students.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "resolved"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "urgent"] },
+        "student_id": { "type": "string", "format": "uuid", "description": "References profiles.id" },
+        "assigned_to": { "type": "string", "format": "uuid", "description": "References profiles.id (admin)" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "description", "status", "priority", "student_id"]
+    },
+    "ticket_updates": {
+      "title": "Ticket Updates",
+      "description": "Stores updates/timeline events for a ticket.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "ticket_id": { "type": "string", "format": "uuid", "description": "References tickets.id" },
+        "message": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticket_id", "message"]
+    }
+  }
+}
